@@ -376,7 +376,8 @@ function Layout() {
         h(NavLink, { to: localLink("/"), className: "brand" },
           h("span", { className: "brand-name" }, data.profile.englishName)),
         h("nav", { id: "nav-menu", className: menuOpen ? "nav-menu open" : "nav-menu", "aria-label": t("주 메뉴") },
-          navItems.map(item => h(NavLink, { key: item.to, to: localLink(item.to), end: item.end }, t(item.label)))),
+          navItems.map(item => h(NavLink, { key: item.to, to: localLink(item.to), end: item.end }, t(item.label))),
+          h("a", { href: "https://blairmj.wordpress.com/" }, "Thoughts")),
         h("nav", { className: "language-switch", "aria-label": lang === "en" ? "Language selection" : "언어 선택" },
           [{ code: "ko", label: "한국어", title: "한국어로 보기" }, { code: "en", label: "EN", title: "View in English" }].map(item =>
             h(Link, {
